@@ -25,6 +25,8 @@ body{counter-reset:sl}
 .slide>header::before{content:attr(data-n);background:var(--ink);color:#fff;font:800 20px var(--mono);padding:6px 14px;border:3px solid var(--ink)}
 .slide h2{margin:0;font-size:31px;font-weight:900;letter-spacing:-1px;background:#fff;border:4px solid var(--ink);box-shadow:7px 7px 0 var(--ink);padding:4px 18px;line-height:1.2;color:var(--ink)}
 .slide h2 small{font-size:16px;font-weight:700;color:var(--ink-3);margin-left:12px;letter-spacing:0}
+.slide>header{flex-wrap:nowrap}
+.slide .sub{flex:0 1 auto;min-width:0;align-self:center;background:#fff;border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);padding:4px 12px;font:700 15px/1.3 var(--sans);color:var(--ink)}
 .slide.title-slide>header{display:none}
 .body{flex:1;min-height:0;display:flex;flex-direction:column;padding:12px 40px 14px}
 code,.mono{font-family:var(--mono)}
@@ -291,13 +293,13 @@ body.print #foot,body.print .qbtns,body.print .think,body.print .controls,body.p
 
 <!-- 3 · GAME LOOP -->
 <section class="slide">
-  <header><h2>One frame of the game <small>Game::update(dt) runs about 60 times per second</small></h2></header>
+  <header><h2>One frame of the game</h2><span class="sub">Game::update(dt) runs about 60 times per second</span></header>
   <div class="body"><div class="viz" id="v-loop"></div></div>
 </section>
 
 <!-- ITEM LIFE -->
 <section class="slide">
-  <header><h2>Item life <small>kill → drop → pick up → front of the item queue</small></h2></header>
+  <header><h2>Item life</h2><span class="sub">kill → drop → pick up → front of the item queue</span></header>
   <div class="body"><div class="viz" id="v-life"></div></div>
   <div class="qbtns"><button class="qbtn" data-q="q" title="Questions (Q)">?</button><button class="qbtn" data-q="a" title="Answers (A)">A</button></div>
   <aside class="think"><div class="tcard"><h4><span class="t-q">Think about it</span><span class="t-a">Questions &amp; answers</span></h4><ol><li>Picking up an item does not run its effect. Why?<div class="ans">Only its letter goes into <code>types_</code>. The effect starts later, when that letter reaches the front. That keeps one effect at a time.</div></li><li>The backpack is full and a new item touches the player. What happens to the item?<div class="ans"><code>storage_.push()</code> returns <code>false</code>, so <code>collect()</code> is skipped and the item keeps falling. It is erased from <code>items_</code> only when it passes the bottom of the screen.</div></li><li>Who deletes the objects held by <code>items_</code>?<div class="ans">The <code>unique_ptr</code> is the owner. When <code>erase</code> removes it from the vector, the object is deleted automatically.</div></li></ol><div class="tclose"><span class="t-q">A shows answers · </span>Esc to close</div></div></aside>
@@ -305,7 +307,7 @@ body.print #foot,body.print .qbtns,body.print .think,body.print .controls,body.p
 
 <!-- FIX -->
 <section class="slide">
-  <header><h2>Fix <small>lives back to 3: only a number changes</small></h2></header>
+  <header><h2>Fix</h2><span class="sub">lives back to 3: only a number changes</span></header>
   <div class="body"><div class="viz" id="v-fix"></div></div>
   
   <div class="qbtns"><button class="qbtn" data-q="q" title="Questions (Q)">?</button><button class="qbtn" data-q="a" title="Answers (A)">A</button></div>
@@ -314,14 +316,14 @@ body.print #foot,body.print .qbtns,body.print .think,body.print .controls,body.p
 
 <!-- ALLY -->
 <section class="slide">
-  <header><h2>Ally <small>two objects go into allies_ and come out again</small></h2></header>
+  <header><h2>Ally</h2><span class="sub">two objects go into allies_ and come out again</span></header>
   <div class="body"><div class="viz" id="v-ally"></div></div>
   
 </section>
 
 <!-- REFLECTOR -->
 <section class="slide">
-  <header><h2>Reflector <small>one bounce: the shield_ flag</small></h2></header>
+  <header><h2>Reflector</h2><span class="sub">one bounce: the shield_ flag</span></header>
   <div class="body"><div class="viz" id="v-reflect"></div></div>
   
   <div class="qbtns"><button class="qbtn" data-q="q" title="Questions (Q)">?</button><button class="qbtn" data-q="a" title="Answers (A)">A</button></div>
@@ -330,21 +332,21 @@ body.print #foot,body.print .qbtns,body.print .think,body.print .controls,body.p
 
 <!-- SPEEDUP -->
 <section class="slide">
-  <header><h2>SpeedUp <small>3× faster for 5 s: speedTimer_</small></h2></header>
+  <header><h2>SpeedUp</h2><span class="sub">3× faster for 5 s: speedTimer_</span></header>
   <div class="body"><div class="viz" id="v-speed"></div></div>
   
 </section>
 
 <!-- ROCKET -->
 <section class="slide">
-  <header><h2>Rocket <small>piercing rocket: rocketArmed_ → rockets_</small></h2></header>
+  <header><h2>Rocket</h2><span class="sub">piercing rocket: rocketArmed_ → rockets_</span></header>
   <div class="body"><div class="viz" id="v-rocket"></div></div>
   
 </section>
 
 <!-- ITEM QUEUE -->
 <section class="slide">
-  <header><h2>Handling the item queue <small>five items, one backpack: <span class="mono">ItemStorage</span></small></h2></header>
+  <header><h2>Handling the item queue</h2><span class="sub">five items, one backpack: <span class="mono">ItemStorage</span></span></header>
   <div class="body"><div class="viz" id="v-vec"></div></div>
   <div class="qbtns"><button class="qbtn" data-q="q" title="Questions (Q)">?</button><button class="qbtn" data-q="a" title="Answers (A)">A</button></div>
   <aside class="think"><div class="tcard"><h4><span class="t-q">Think about it</span><span class="t-a">Questions &amp; answers</span></h4><ol><li>Run <code>A S F</code>. Which letter is at <code>types_[0]</code>, and which is the <em>front</em>?<div class="ans">A for both. The oldest item is at index 0, and <code>front()</code> returns index 0.</div></li><li>The queue already holds three letters. What does <code>push('B')</code> return, and what happens to the queue?<div class="ans"><code>false</code>, and nothing changes. <code>full()</code> checks first, so the 4th letter is never added.</div></li><li>After <code>erase(begin())</code> on <code>[A, S, F]</code>, what is at index 0? Why does everything move?<div class="ans">S. The queue keeps its boxes packed with no gaps, so the others shift one place to the left.</div></li></ol><div class="tclose"><span class="t-q">A shows answers · </span>Esc to close</div></div></aside>
@@ -352,7 +354,7 @@ body.print #foot,body.print .qbtns,body.print .think,body.print .controls,body.p
 
 <!-- LEVELS CODE -->
 <section class="slide">
-  <header><h2>Levels <small>every setting lives in one function</small></h2></header>
+  <header><h2>Levels</h2><span class="sub">every setting lives in one function</span></header>
   <div class="body" style="flex-direction:row;gap:24px">
     <div style="flex:1.1;display:flex;flex-direction:column;gap:12px">
       <pre class="pbox" style="margin:0;font-size:15.5px;line-height:1.45">struct LevelData {
@@ -384,7 +386,7 @@ LevelData getLevel(int level) {
 
 <!-- LEVEL CHANGE -->
 <section class="slide">
-  <header><h2>Level change <small>which vectors are cleared, which values are kept</small></h2></header>
+  <header><h2>Level change</h2><span class="sub">which vectors are cleared, which values are kept</span></header>
   <div class="body"><div class="viz" id="v-level"></div></div>
   <div class="qbtns"><button class="qbtn" data-q="q" title="Questions (Q)">?</button><button class="qbtn" data-q="a" title="Answers (A)">A</button></div>
   <aside class="think"><div class="tcard"><h4><span class="t-q">Think about it</span><span class="t-a">Questions &amp; answers</span></h4><ol><li>What would go wrong if <code>items_</code> were not cleared in <code>startLevel</code>?<div class="ans">Items from the old level would keep falling onto the new one, and old backpack letters could start their effect in the new level.</div></li><li>Why are score and lives <em>not</em> reset?<div class="ans">They belong to <code>Session</code>, which we did not touch. <code>continueRound()</code> only resets the "Won" status so play goes on.</div></li></ol><div class="tclose"><span class="t-q">A shows answers · </span>Esc to close</div></div></aside>
@@ -392,21 +394,21 @@ LevelData getLevel(int level) {
 
 <!-- BOSS SUMMON -->
 <section class="slide">
-  <header><h2>Boss: when does it appear? <small>boss_ is a unique_ptr: empty, then full</small></h2></header>
+  <header><h2>Boss: when does it appear?</h2><span class="sub">boss_ is a unique_ptr: empty, then full</span></header>
   <div class="body"><div class="viz" id="v-summon"></div></div>
   
 </section>
 
 <!-- BOSS PHASES -->
 <section class="slide">
-  <header><h2>Boss: three phases <small>only hp_ decides colour and attacks</small></h2></header>
+  <header><h2>Boss: three phases</h2><span class="sub">only hp_ decides colour and attacks</span></header>
   <div class="body"><div class="viz" id="v-boss"></div></div>
   
 </section>
 
 <!-- BOSS vs ROCKET -->
 <section class="slide">
-  <header><h2>Boss vs rocket <small>8 damage, once per rocket: hitDone</small></h2></header>
+  <header><h2>Boss vs rocket</h2><span class="sub">8 damage, once per rocket: hitDone</span></header>
   <div class="body"><div class="viz" id="v-bossrk"></div></div>
   
 </section>
