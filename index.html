@@ -13,6 +13,9 @@
   --mono:"Space Mono",Menlo,Consolas,monospace;
 }
 *{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.body>div{min-width:0}
+.pbox{max-width:100%;overflow:hidden}
 html,body{margin:0;height:100%;overflow:hidden;position:fixed;inset:0;width:100%;overscroll-behavior:none;background:#222;font-family:var(--sans);color:var(--ink);-webkit-print-color-adjust:exact;print-color-adjust:exact}
 #deck{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform-origin:center;background:#fff;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.5)}
 .slide{position:absolute;inset:0 0 34px 0;display:none;flex-direction:column;background:var(--y)}
