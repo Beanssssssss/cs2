@@ -1539,7 +1539,7 @@ addEventListener('resize', fit); fit();
     else if (ay > 40 && ay > ax * 1.5) { const v = activeViz(); if (v) v.step(dy < 0 ? 1 : -1); }
   });
   document.addEventListener('pointercancel', () => { ok = false; });
-  document.documentElement.style.touchAction = 'manipulation';
+  document.documentElement.style.touchAction = 'none';
 })();
 
 addEventListener('error', e => { document.title = 'ERR ' + e.message; });
