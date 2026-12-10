@@ -13,7 +13,7 @@
   --mono:"Space Mono",Menlo,Consolas,monospace;
 }
 *{box-sizing:border-box}
-html,body{margin:0;height:100%;overflow:hidden;background:#222;font-family:var(--sans);color:var(--ink);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+html,body{margin:0;height:100%;overflow:hidden;position:fixed;inset:0;width:100%;overscroll-behavior:none;background:#222;font-family:var(--sans);color:var(--ink);-webkit-print-color-adjust:exact;print-color-adjust:exact}
 #deck{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform-origin:center;background:#fff;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.5)}
 .slide{position:absolute;inset:0 0 34px 0;display:none;flex-direction:column;background:var(--y)}
 .slide.bg-y{background:var(--y)} .slide.bg-pink{background:var(--pink)} .slide.bg-blue{background:var(--blue)} .slide.bg-green{background:var(--green)} .slide.bg-title{background:var(--bg)}
@@ -87,10 +87,12 @@ svg.cmap rect{stroke:#111;stroke-width:4px}
 .vz-main{flex:1;min-height:0;display:flex;gap:16px}
 .stage{position:relative;flex:1;min-width:0;background:#fff;border:4px solid var(--ink);box-shadow:7px 7px 0 var(--ink);overflow:hidden}
 .world{position:absolute;left:0;top:0;width:800px;height:100%}
-.caption{display:flex;align-items:center;gap:20px;min-height:44px;padding:2px 14px;background:#fff;border:4px solid var(--ink);box-shadow:5px 5px 0 var(--ink)}
-.msg{font-size:21px;font-weight:800;color:var(--ink);line-height:1.25}
+.caption{flex:none;height:68px;display:flex;align-items:center;gap:20px;overflow:hidden;padding:2px 14px;background:#fff;border:4px solid var(--ink);box-shadow:5px 5px 0 var(--ink)}
+.msg{font-size:21px;font-weight:800;color:var(--ink);line-height:1.25;flex:1;min-width:0;word-break:keep-all;overflow-wrap:break-word}
 .msg b{background:var(--y);padding:0 4px}
-.msg .mc{color:var(--ink-3);font:700 14px var(--mono);margin-left:10px}
+.msg .mc{display:inline-block;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis;vertical-align:bottom;color:var(--ink-3);font:700 14px var(--mono);margin-left:10px}
+#rot{display:none;position:fixed;left:0;right:0;bottom:0;z-index:99;background:#111;color:#FFD60A;font:700 14px/1.3 var(--sans);text-align:center;padding:10px}
+@media (orientation:portrait) and (max-width:700px){#rot{display:block}}
 .stats{margin-left:auto;font:700 13px var(--mono);color:var(--ink);white-space:nowrap}
 .controls{display:flex;align-items:center;gap:10px}
 .btn{font:800 15px var(--sans);border:3px solid var(--ink);box-shadow:3px 3px 0 var(--ink);background:#fff;color:var(--ink);padding:5px 14px;cursor:pointer;border-radius:0}
@@ -269,6 +271,7 @@ body.print .slide{position:relative;display:flex!important;height:720px;inset:au
 body.print #foot,body.print .qbtns,body.print .think,body.print .controls,body.print .t-hint{display:none!important}
 @page{size:1280px 720px;margin:0}
 </style>
+<div id="rot">📱 가로로 돌리면 더 크게 보여요</div>
 <div id="deck">
 
 <!-- 1 · TITLE -->
